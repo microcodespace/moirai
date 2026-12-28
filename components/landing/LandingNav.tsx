@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Explore Atlas', href: '/atlas' },
   { label: 'Guided Journeys', href: '/observatory?scenario=browser-to-website&returnTo=/' },
   { label: 'Laboratory', href: '/lab?returnTo=/' },
+  { label: 'Stars', href: '/stars' },
   { label: 'About', href: '#about' },
 ];
 

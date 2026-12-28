@@ -78,6 +78,11 @@ export function SiteFooter({
                   Laboratory
                 </Link>
               </li>
+              <li>
+                <Link href="/stars" className="hover:text-[#e6eaf0]">
+                  GitHub Stars
+                </Link>
+              </li>
             </ul>
           </div>
 

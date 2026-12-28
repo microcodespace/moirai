@@ -67,6 +67,7 @@ export function clearAllLocalHistory(): void {
     window.localStorage.removeItem('moirai.observatory.prefs.v1');
     window.localStorage.removeItem('moirai.lab.prefs.v1');
     window.localStorage.removeItem('moirai.lab.runs.v1');
+    window.localStorage.removeItem('moirai.stars.v1');
   } catch {
     // Gracefully ignore
   }

@@ -11,6 +11,7 @@ import {
   Network,
   Search,
   Settings,
+  Star,
   X,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
@@ -18,6 +19,8 @@ import { DOMAIN_LIST, type TechCatalog } from '@/lib/graph';
 import { SCENARIO_SUMMARIES } from '@/lib/observatory/scenarios/registry';
 import { EXPERIMENTS } from '@/lib/lab/registry';
 import { buildLabShareUrl } from '@/lib/lab/storage';
+import { loadStarsSnapshot } from '@/lib/stars/storage';
+import type { StarsSnapshot } from '@/lib/stars/types';
 import {
   DEFAULT_HOME_SETTINGS,
   clearAllLocalHistory,
@@ -64,6 +67,7 @@ export function HomeWorkspace({ catalog }: HomeWorkspaceProps) {
     journeyProgress: {},
     recentNodeIds: [],
   });
+  const [starsSnapshot, setStarsSnapshot] = useState<StarsSnapshot | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -75,10 +79,12 @@ export function HomeWorkspace({ catalog }: HomeWorkspaceProps) {
   useEffect(() => {
     let cancelled = false;
     const loaded = readHomeLocalSnapshot(validNodeIds, nodeNameMap);
+    const loadedStars = loadStarsSnapshot();
     applyMotionAttribute(loaded.settings.motionMode);
     queueMicrotask(() => {
       if (cancelled) return;
       setSnapshot(loaded);
+      setStarsSnapshot(loadedStars);
     });
     return () => {
       cancelled = true;
@@ -179,6 +185,7 @@ export function HomeWorkspace({ catalog }: HomeWorkspaceProps) {
 
   const handleHistoryCleared = () => {
     clearAllLocalHistory();
+    setStarsSnapshot(null);
     setSnapshot({
       settings: { ...DEFAULT_HOME_SETTINGS },
       hasHistory: false,
@@ -294,6 +301,12 @@ export function HomeWorkspace({ catalog }: HomeWorkspaceProps) {
                 className="shrink-0 whitespace-nowrap text-[13px] font-medium text-[#b0b9c6] hover:text-white"
               >
                 Laboratory
+              </Link>
+              <Link
+                href="/stars"
+                className="shrink-0 whitespace-nowrap text-[13px] font-medium text-[#b0b9c6] hover:text-white"
+              >
+                Stars
               </Link>
             </nav>
 
@@ -552,6 +565,44 @@ export function HomeWorkspace({ catalog }: HomeWorkspaceProps) {
                 </div>
               </div>
             )}
+          </section>
+
+          {/* GitHub Stars Sync summary */}
+          <section aria-labelledby="home-stars-heading">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="home-stars-heading" className="text-sm font-semibold text-[#f0f3f7]">
+                GitHub Stars
+              </h2>
+              <Link href="/stars" className="text-xs font-medium text-[#7dd3e2] hover:underline">
+                {starsSnapshot ? 'Manage sync' : 'Import public stars'}
+              </Link>
+            </div>
+            <Link
+              href="/stars"
+              className="mt-3 flex flex-col gap-3 rounded-[4px] border border-white/[0.08] bg-[#0c1016] p-4 transition-colors hover:border-[#56c2d6]/45 hover:bg-[#101620] sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#56c2d6]/30 bg-[#0d1820] text-[#56c2d6]">
+                  <Star className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-[#f0f3f7]">
+                    {starsSnapshot
+                      ? `@${starsSnapshot.username} · ${starsSnapshot.repos.length.toLocaleString()} starred repositories`
+                      : 'Sync public GitHub starred repositories'}
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#8893a3]">
+                    {starsSnapshot
+                      ? `Last synced ${new Date(starsSnapshot.syncedAtIso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
+                      : 'Client-side unauthenticated import with search, filters, and change detection.'}
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#7dd3e2]">
+                {starsSnapshot ? 'Open collection' : 'Open Stars'}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
           </section>
 
           {/* Recently viewed */}

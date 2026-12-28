@@ -13,6 +13,7 @@ import {
   PanelLeft,
   PanelRight,
   RotateCcw,
+  Star,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { recordRecentNode } from '@/lib/home/preferences';
@@ -589,6 +590,14 @@ export function MoiraiWorkspace({ catalog, layout, spatialLayout }: MoiraiWorksp
               <FlaskConical className="w-3.5 h-3.5" />
               <span>Lab</span>
             </Link>
+            <Link
+              href="/stars"
+              className="hidden xl:inline-flex items-center gap-1.5 h-8 px-2.5 text-[11px] font-medium border rounded-[2px] transition-colors duration-120 whitespace-nowrap text-[#d7dfea] hover:text-white hover:bg-[#151c26] border-[#232a35] hover:border-[#56c2d6]/50"
+              title="Open GitHub Stars Sync"
+            >
+              <Star className="w-3.5 h-3.5" />
+              <span>Stars</span>
+            </Link>
             <button
               type="button"
               onClick={handleToggleMode}
@@ -667,6 +676,15 @@ export function MoiraiWorkspace({ catalog, layout, spatialLayout }: MoiraiWorksp
                   >
                     <FlaskConical className="w-3.5 h-3.5 shrink-0" />
                     <span>Laboratory</span>
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    href="/stars"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-3 py-2 flex items-center gap-2 text-[12px] text-[#d7dfea] hover:bg-[#161b22] text-left"
+                  >
+                    <Star className="w-3.5 h-3.5 shrink-0" />
+                    <span>GitHub Stars</span>
                   </Link>
                   <button
                     type="button"
