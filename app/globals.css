@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme inline {
+  --font-display: var(--font-chakra-petch), "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Core neutral graphite scale (synced with lib/design-tokens.ts) */
+  --bg-canvas: #090b0e;
+  --bg-panel: #101318;
+  --bg-surface: #161b22;
+  --bg-surface-hover: #1c222b;
+  --bg-inset: #0c0f14;
+
+  --border-subtle: #1e242e;
+  --border-hairline: #232a35;
+  --border-strong: #323b4a;
+
+  --text-primary: #e6eaf0;
+  --text-strong: #f0f3f7;
+  --text-secondary: #b0b9c6;
+  --text-muted: #8893a3;
+  --text-subtle: #6f7b8d;
+
+  /* Active selection & primary instrument actions */
+  --accent-crimson: #be123c;
+  --accent-crimson-bright: #e11d48;
+  --accent-crimson-text: #fda4af;
+  --accent-crimson-soft: rgba(190, 18, 60, 0.16);
+
+  /* Distinct semantic status tokens */
+  --semantic-error: #ef4444;
+  --semantic-error-bg: #1c1113;
+  --semantic-error-border: #5c2629;
+  --semantic-error-text: #fca5a5;
+
+  --semantic-warning: #d99b38;
+  --semantic-warning-bg: #19150e;
+  --semantic-warning-border: #524022;
+  --semantic-warning-text: #f0cf8e;
+
+  --semantic-success: #38a169;
+  --semantic-success-bg: #0e1914;
+  --semantic-success-border: #234a35;
+  --semantic-success-text: #86efac;
+
+  /* Shape & motion scale */
+  --radius-control: 2px;
+  --motion-control: 170ms;
+  --motion-panel: 240ms;
+  --motion-framing: 320ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Liquid-glass material tokens (used selectively on nav, floating inspectors, compact controls) */
+  --glass-bg: rgba(13, 17, 24, 0.56);
+  --glass-bg-scrolled: rgba(10, 14, 20, 0.84);
+  --glass-bg-solid: #0d1118;
+  --glass-border: rgba(226, 232, 240, 0.11);
+  --glass-border-active: rgba(86, 194, 214, 0.45);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --glass-blur: 14px;
+  --accent-cyan: #56c2d6;
+  --accent-cyan-soft: rgba(86, 194, 214, 0.14);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+/* Restraint structural surface used sparingly on top chrome (no decorative glare) */
+.instrument-chrome {
+  background-color: #0e1217;
+}
+
+/* Selective liquid-glass surfaces */
+.glass-nav {
+  background-color: var(--glass-bg);
+  border: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color 220ms var(--motion-ease),
+    border-color 220ms var(--motion-ease),
+    box-shadow 220ms var(--motion-ease),
+    padding 220ms var(--motion-ease);
+}
+
+.glass-nav-scrolled {
+  background-color: var(--glass-bg-scrolled);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass-panel {
+  background-color: rgba(13, 17, 24, 0.88);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-control {
+  background-color: rgba(20, 26, 36, 0.72);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-nav,
+  .glass-nav-scrolled,
+  .glass-panel,
+  .glass-control {
+    background-color: var(--glass-bg-solid);
+    border-color: var(--border-strong);
+  }
+}
+
+/* Accessible focus outline matching high-contrast cyan focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Explicit user motion setting override */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Custom thin dark scrollbars for sidebar & inspector */
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3340 transparent;
+}
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background-color: #2b3340;
+  border-radius: 3px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #3a4556;
+}
+
+/* React Flow graphite overrides */
+.react-flow {
+  background-color: var(--bg-canvas);
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+.react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__edge-path {
+  transition:
+    stroke var(--motion-control) var(--motion-ease),
+    stroke-opacity var(--motion-control) var(--motion-ease),
+    stroke-width var(--motion-control) var(--motion-ease);
+}
+
+.react-flow__minimap {
+  background-color: #0e1116 !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-control) !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.react-flow__attribution {
+  background-color: rgba(16, 19, 24, 0.9) !important;
+  color: var(--text-subtle) !important;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 9px !important;
+  border-top: 1px solid var(--border-hairline);
+  border-left: 1px solid var(--border-hairline);
+  padding: 2px 6px !important;
+}
+.react-flow__attribution a {
+  color: var(--text-muted) !important;
+}
+
+/* Utility classes for compositor-only semantic feedback */
+.sr-live-region {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

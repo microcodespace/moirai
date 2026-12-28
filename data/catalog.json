@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "2026.1",
+  "title": "MOIRAI Core Technology Catalog",
+  "description": "A curated, non-exhaustive starting atlas of 68 foundational technologies and their explicit relationships across hardware, operating systems, software, AI, databases, networking, cloud, and robotics.",
+  "nodes": [
+    {
+      "id": "transistor",
+      "name": "Transistor (MOSFET)",
+      "aliases": ["MOSFET", "CMOS", "Field-Effect Transistor", "FET", "Switch"],
+      "domain": "hardware",
+      "layer": 0,
+      "summary": "A semiconductor device that amplifies or switches electronic signals. Billions of complementary MOSFETs form the physical foundation of modern digital integrated circuits.",
+      "sources": [
+        {
+          "label": "IEEE History of the MOSFET",
+          "url": "https://ethw.org/MOSFET",
+          "publisher": "ETHW / IEEE"
+        },
+        {
+          "label": "Intel Silicon Transistor Overview",
+          "url": "https://www.intel.com/content/www/us/en/history/museum-transistors-to-transformations.html",
+          "publisher": "Intel"
+        }
+      ]
+    },
+    {
+      "id": "logic-gate",
+      "name": "Logic Gate",
+      "aliases": ["Boolean Gate", "NAND", "NOR", "Combinational Logic"],
+      "domain": "hardware",
+      "layer": 1,
+      "summary": "A physical circuit implementing a Boolean operation such as AND, OR, or NAND over binary voltage levels. Composed into adders, multiplexers, registers, and arithmetic logic units.",
+      "sources": [
+        {
+          "label": "MIT OpenCourseWare: Computation Structures",
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+          "publisher": "MIT OCW"
+        }
+      ]
+    },
+    {
+      "id": "isa",
+      "name": "Instruction Set Architecture",
+      "aliases": ["ISA", "x86-64", "ARM64", "AArch64", "RISC-V", "Instruction Set"],
+      "domain": "hardware",
+      "layer": 2,
+      "summary": "The formal contract between hardware and software defining machine instructions, registers, addressing modes, and memory semantics. Separates processor microarchitecture from compiled code.",
+      "sources": [
+        {
+          "label": "RISC-V Specifications",
+          "url": "https://riscv.org/technical/specifications/",
+          "publisher": "RISC-V International"
+        },
+        {
+          "label": "Arm Architecture Reference Manuals",
+          "url": "https://developer.arm.com/documentation",
+          "publisher": "Arm"
+        }
+      ]
+    },
+    {
+      "id": "cpu",
+      "name": "Central Processing Unit",
+      "aliases": ["CPU", "Processor", "Microprocessor", "Core"],
+      "domain": "hardware",
+      "layer": 3,
+      "summary": "A general-purpose processor executing fetch-decode-execute instruction cycles with pipelining, branch prediction, and out-of-order execution. Optimized for low-latency sequential control and branching.",
+      "sources": [
+        {
+          "label": "Intel 64 and IA-32 Architectures Manuals",
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+          "publisher": "Intel"
+        },
+        {
+          "label": "RISC-V Technical Specifications",
+          "url": "https://riscv.org/technical/specifications/",
+          "publisher": "RISC-V International"
+        }
+      ]
+    },
+    {
+      "id": "memory-hierarchy",
+      "name": "Memory Hierarchy",
+      "aliases": ["RAM", "DRAM", "SRAM", "CPU Cache", "L1 L2 L3", "Main Memory"],
+      "domain": "hardware",
+      "layer": 2,
+      "summary": "A tiered organization of registers, SRAM caches, DRAM, and non-volatile storage balancing capacity, latency, and cost. Exploits temporal and spatial locality to keep execution units fed.",
+      "sources": [
+        {
+          "label": "What Every Programmer Should Know About Memory",
+          "url": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+          "publisher": "Ulrich Drepper / FreeBSD Archive"
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "name": "Graphics Processing Unit",
+      "aliases": ["GPU", "Graphics Card", "Shader Processor", "GPGPU"],
+      "domain": "hardware",
+      "layer": 3,
+      "summary": "A throughput-oriented processor with thousands of simpler arithmetic lanes designed to execute uniform operations concurrently across massive arrays of pixels, vertices, or tensors.",
+      "sources": [
+        {
+          "label": "NVIDIA CUDA C++ Programming Guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+          "publisher": "NVIDIA"
+        },
+        {
+          "label": "AMD ROCm Documentation",
+          "url": "https://rocm.docs.amd.com/",
+          "publisher": "AMD"
+        }
+      ]
+    },
+    {
+      "id": "tpu",
+      "name": "Tensor Accelerator (TPU / NPU)",
+      "aliases": ["TPU", "NPU", "Neural Processing Unit", "AI Accelerator", "Systolic Array"],
+      "domain": "hardware",
+      "layer": 4,
+      "summary": "Domain-specific silicon built around systolic arrays and low-precision matrix multiply-accumulate units to accelerate neural network training and inference with high energy efficiency.",
+      "sources": [
+        {
+          "label": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+          "url": "https://arxiv.org/abs/1704.04760",
+          "publisher": "arXiv (Jouppi et al.)"
+        },
+        {
+          "label": "Google Cloud TPU Architecture",
+          "url": "https://cloud.google.com/tpu/docs/system-architecture-tpu-vm",
+          "publisher": "Google Cloud"
+        }
+      ]
+    },
+    {
+      "id": "fpga",
+      "name": "Field-Programmable Gate Array",
+      "aliases": ["FPGA", "Reconfigurable Logic", "LUT", "HDL"],
+      "domain": "hardware",
+      "layer": 2,
+      "summary": "An integrated circuit containing programmable lookup tables and interconnects configured after fabrication using hardware description languages such as Verilog or VHDL.",
+      "sources": [
+        {
+          "label": "AMD Adaptive SoCs and FPGAs Documentation",
+          "url": "https://docs.amd.com/",
+          "publisher": "AMD"
+        }
+      ]
+    },
+    {
+      "id": "hardware-bus",
+      "name": "System Bus & Interconnect",
+      "aliases": ["PCIe", "NVLink", "SPI", "I2C", "CAN Bus", "Interconnect"],
+      "domain": "hardware",
+      "layer": 1,
+      "summary": "Physical and protocol-level pathways—from PCIe and high-speed fabric links to SPI and I2C—carrying data, addresses, interrupts, and clock signals between silicon components.",
+      "sources": [
+        {
+          "label": "PCI-SIG Specifications Overview",
+          "url": "https://pcisig.com/specifications",
+          "publisher": "PCI-SIG"
+        }
+      ]
+    },
+    {
+      "id": "bootloader",
+      "name": "Firmware & Bootloader",
+      "aliases": ["UEFI", "BIOS", "GRUB", "U-Boot", "Boot ROM"],
+      "domain": "os",
+      "layer": 0,
+      "summary": "Low-level code stored in non-volatile memory that initializes clocks, memory controllers, and peripherals at power-on before validating and transferring control to an operating system kernel.",
+      "sources": [
+        {
+          "label": "UEFI Specification",
+          "url": "https://uefi.org/specifications",
+          "publisher": "UEFI Forum"
+        },
+        {
+          "label": "Das U-Boot Documentation",
+          "url": "https://docs.u-boot.org/",
+          "publisher": "U-Boot Project"
+        }
+      ]
+    },
+    {
+      "id": "os-kernel",
+      "name": "Operating System Kernel",
+      "aliases": ["OS", "Operating System", "Linux Kernel", "Kernel", "BSD", "Windows NT"],
+      "domain": "os",
+      "layer": 2,
+      "summary": "The privileged core of an operating system managing CPU scheduling, memory isolation, inter-process communication, and device access while shielding applications from direct hardware control.",
+      "sources": [
+        {
+          "label": "The Linux Kernel Documentation",
+          "url": "https://docs.kernel.org/",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "hal",
+      "name": "Hardware Abstraction Layer",
+      "aliases": ["HAL", "Board Support Package", "BSP", "Platform Abstraction"],
+      "domain": "os",
+      "layer": 1,
+      "summary": "A software layer that hides platform-specific register maps, interrupt controllers, and bus layouts behind a portable interface so kernels and middleware run across varied hardware.",
+      "sources": [
+        {
+          "label": "Linux Device Model Documentation",
+          "url": "https://docs.kernel.org/driver-api/driver-model/index.html",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "device-driver",
+      "name": "Device Driver",
+      "aliases": ["Kernel Driver", "Peripheral Driver", "Module"],
+      "domain": "os",
+      "layer": 1,
+      "summary": "Specialized kernel or user-space software that translates generic operating system I/O requests into the register commands, DMA buffers, and interrupt handling expected by a device.",
+      "sources": [
+        {
+          "label": "Linux Driver Implementer's API Guide",
+          "url": "https://docs.kernel.org/driver-api/",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "name": "Virtual Memory & Paging",
+      "aliases": ["MMU", "Page Table", "TLB", "Address Space", "Paging"],
+      "domain": "os",
+      "layer": 3,
+      "summary": "A kernel and MMU mechanism giving each process a private virtual address space mapped onto physical frames. Enables memory protection, demand paging, and shared libraries.",
+      "sources": [
+        {
+          "label": "Linux Memory Management Documentation",
+          "url": "https://docs.kernel.org/mm/",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "process-scheduler",
+      "name": "Process & Thread Scheduler",
+      "aliases": ["Scheduler", "CFS", "EEVDF", "Context Switch", "Preemption"],
+      "domain": "os",
+      "layer": 3,
+      "summary": "The kernel subsystem that multiplexes CPU cores across runnable processes and threads according to fairness, priority, cache affinity, or real-time deadlines.",
+      "sources": [
+        {
+          "label": "Linux Scheduler Documentation",
+          "url": "https://docs.kernel.org/scheduler/",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "syscall-interface",
+      "name": "System Call Interface",
+      "aliases": ["Syscall", "POSIX", "ABI", "Trap Gate"],
+      "domain": "os",
+      "layer": 4,
+      "summary": "The controlled boundary through which unprivileged user-space programs request kernel services such as file I/O, process creation, virtual memory allocation, and socket networking.",
+      "sources": [
+        {
+          "label": "POSIX.1-2024 Standard",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/",
+          "publisher": "The Open Group"
+        },
+        {
+          "label": "Linux syscalls(2) Manual Page",
+          "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html",
+          "publisher": "man7.org"
+        }
+      ]
+    },
+    {
+      "id": "filesystem",
+      "name": "File System",
+      "aliases": ["FS", "ext4", "APFS", "ZFS", "VFS", "Btrfs"],
+      "domain": "os",
+      "layer": 4,
+      "summary": "An operating system abstraction that organizes raw block storage into named hierarchies of directories, files, metadata inodes, and access permissions with crash-consistency guarantees.",
+      "sources": [
+        {
+          "label": "Linux Virtual Filesystem Overview",
+          "url": "https://docs.kernel.org/filesystems/vfs.html",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "programming-language",
+      "name": "Programming Language",
+      "aliases": ["Source Code", "C", "Rust", "Python", "TypeScript", "Go", "Syntax"],
+      "domain": "software",
+      "layer": 4,
+      "summary": "A formal notation with defined syntax and semantics used to express algorithms, data structures, and system behavior for both human comprehension and automated translation.",
+      "sources": [
+        {
+          "label": "ISO/IEC 9899 (C Language) Working Group",
+          "url": "https://www.open-std.org/jtc1/sc22/wg14/",
+          "publisher": "ISO/IEC WG14"
+        },
+        {
+          "label": "The Rust Reference",
+          "url": "https://doc.rust-lang.org/reference/",
+          "publisher": "Rust Project"
+        }
+      ]
+    },
+    {
+      "id": "compiler",
+      "name": "Compiler",
+      "aliases": ["GCC", "Clang", "rustc", "AOT Compiler", "Codegen"],
+      "domain": "software",
+      "layer": 3,
+      "summary": "A translation pipeline that lexes, parses, type-checks, optimizes, and lowers source code into intermediate representations, bytecode, or target-specific machine code.",
+      "sources": [
+        {
+          "label": "LLVM Compiler Infrastructure Docs",
+          "url": "https://llvm.org/docs/",
+          "publisher": "LLVM Project"
+        },
+        {
+          "label": "GCC Online Documentation",
+          "url": "https://gcc.gnu.org/onlinedocs/",
+          "publisher": "GNU Project"
+        }
+      ]
+    },
+    {
+      "id": "llvm-ir",
+      "name": "Intermediate Representation",
+      "aliases": ["IR", "LLVM IR", "SSA", "Static Single Assignment", "AST"],
+      "domain": "software",
+      "layer": 2,
+      "summary": "A target-independent internal code format—often in Static Single Assignment form—decoupling language frontends from optimization passes and hardware-specific backends.",
+      "sources": [
+        {
+          "label": "LLVM Language Reference Manual",
+          "url": "https://llvm.org/docs/LangRef.html",
+          "publisher": "LLVM Project"
+        }
+      ]
+    },
+    {
+      "id": "machine-code",
+      "name": "Machine Code",
+      "aliases": ["Binary", "Object Code", "Opcode", "Native Code", "Assembly"],
+      "domain": "software",
+      "layer": 0,
+      "summary": "Encoded binary instruction words directly decoded and executed by a processor conforming to a specific instruction set architecture.",
+      "sources": [
+        {
+          "label": "System V ABI & ELF Overview",
+          "url": "https://refspecs.linuxfoundation.org/",
+          "publisher": "Linux Foundation"
+        }
+      ]
+    },
+    {
+      "id": "linker-loader",
+      "name": "Linker & Dynamic Loader",
+      "aliases": ["ld", "lld", "ELF", "ld.so", "Dynamic Linking", "Relocation"],
+      "domain": "software",
+      "layer": 1,
+      "summary": "System tools that resolve symbols, relocate addresses, and merge object files into executables, then map those binaries and shared libraries into a process address space at launch.",
+      "sources": [
+        {
+          "label": "ld.so(8) Linux Manual Page",
+          "url": "https://man7.org/linux/man-pages/man8/ld.so.8.html",
+          "publisher": "man7.org"
+        }
+      ]
+    },
+    {
+      "id": "bytecode-vm",
+      "name": "Bytecode Virtual Machine",
+      "aliases": ["VM", "JVM", "WebAssembly", "Wasm", "CPython VM", "Interpreter"],
+      "domain": "software",
+      "layer": 3,
+      "summary": "A portable execution engine that interprets or just-in-time compiles compact bytecode instructions, enabling sandboxing and cross-platform software distribution.",
+      "sources": [
+        {
+          "label": "WebAssembly Core Specification",
+          "url": "https://www.w3.org/TR/wasm-core-2/",
+          "publisher": "W3C"
+        },
+        {
+          "label": "Java Virtual Machine Specification",
+          "url": "https://docs.oracle.com/javase/specs/",
+          "publisher": "Oracle"
+        }
+      ]
+    },
+    {
+      "id": "runtime-gc",
+      "name": "Managed Runtime & GC",
+      "aliases": ["Garbage Collector", "Runtime", "Memory Manager", "JIT"],
+      "domain": "software",
+      "layer": 2,
+      "summary": "Support libraries and automated memory reclamation systems (tracing or reference counting) that manage object lifetimes, stack frames, and concurrency primitives for hosted languages.",
+      "sources": [
+        {
+          "label": "A Guide to the Go Garbage Collector",
+          "url": "https://go.dev/doc/gc-guide",
+          "publisher": "Go Project"
+        }
+      ]
+    },
+    {
+      "id": "version-control",
+      "name": "Distributed Version Control",
+      "aliases": ["Git", "VCS", "SCM", "Merkle DAG", "Source Control"],
+      "domain": "software",
+      "layer": 5,
+      "summary": "Content-addressed history graphs allowing engineers to track revisions, branch, review diffs, and merge concurrent changes across distributed repositories.",
+      "sources": [
+        {
+          "label": "Git Reference Documentation",
+          "url": "https://git-scm.com/docs",
+          "publisher": "Git Project"
+        }
+      ]
+    },
+    {
+      "id": "web-browser",
+      "name": "Web Browser Engine",
+      "aliases": ["Browser", "Chromium", "Gecko", "WebKit", "DOM", "Rendering Engine"],
+      "domain": "software",
+      "layer": 5,
+      "summary": "A sandboxed application platform combining HTML/CSS layout, GPU-composited rendering, JavaScript and WebAssembly engines, and strict origin-based security boundaries.",
+      "sources": [
+        {
+          "label": "MDN Web Docs: How Browsers Work",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work",
+          "publisher": "MDN"
+        },
+        {
+          "label": "W3C Specifications Index",
+          "url": "https://www.w3.org/TR/",
+          "publisher": "W3C"
+        }
+      ]
+    },
+    {
+      "id": "parallel-computing",
+      "name": "Parallel Computing",
+      "aliases": ["SIMD", "SIMT", "Data Parallelism", "Concurrency", "HPC"],
+      "domain": "ai",
+      "layer": 0,
+      "summary": "Execution models dividing large numerical problems across thousands of simultaneous threads, vector lanes, or cluster nodes to maximize arithmetic throughput.",
+      "sources": [
+        {
+          "label": "NVIDIA CUDA Best Practices Guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+          "publisher": "NVIDIA"
+        }
+      ]
+    },
+    {
+      "id": "cuda-kernel",
+      "name": "Compute Shader / Kernel",
+      "aliases": ["CUDA", "ROCm", "HIP", "Triton", "OpenCL", "Metal Compute"],
+      "domain": "ai",
+      "layer": 1,
+      "summary": "Low-level parallel routines scheduled across GPU thread blocks and warps, managing shared SRAM tiles, memory coalescing, and tensor-core operations.",
+      "sources": [
+        {
+          "label": "CUDA C++ Programming Guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+          "publisher": "NVIDIA"
+        },
+        {
+          "label": "OpenAI Triton Documentation",
+          "url": "https://triton-lang.org/",
+          "publisher": "Triton Project"
+        }
+      ]
+    },
+    {
+      "id": "neural-network",
+      "name": "Neural Network",
+      "aliases": ["DNN", "Deep Learning", "MLP", "Artificial Neural Network", "ANN"],
+      "domain": "ai",
+      "layer": 2,
+      "summary": "Parameterized compositions of linear tensor operations and nonlinear activations trained to approximate high-dimensional functions directly from empirical data.",
+      "sources": [
+        {
+          "label": "PyTorch Documentation",
+          "url": "https://pytorch.org/docs/stable/",
+          "publisher": "PyTorch Foundation"
+        }
+      ]
+    },
+    {
+      "id": "backpropagation",
+      "name": "Backpropagation & Autodiff",
+      "aliases": ["Autograd", "Gradient Descent", "Reverse-Mode AD", "SGD", "Adam"],
+      "domain": "ai",
+      "layer": 1,
+      "summary": "Reverse-mode automatic differentiation applying the chain rule across computation graphs to compute parameter gradients efficiently during model training.",
+      "sources": [
+        {
+          "label": "PyTorch Automatic Differentiation Guide",
+          "url": "https://pytorch.org/docs/stable/autograd.html",
+          "publisher": "PyTorch Foundation"
+        }
+      ]
+    },
+    {
+      "id": "attention-mechanism",
+      "name": "Attention Mechanism",
+      "aliases": ["Self-Attention", "Scaled Dot-Product Attention", "Multi-Head Attention", "QKV"],
+      "domain": "ai",
+      "layer": 3,
+      "summary": "A differentiable weighting operation relating query, key, and value projections so every token or feature can dynamically aggregate context across an entire sequence in parallel.",
+      "sources": [
+        {
+          "label": "Attention Is All You Need (arXiv:1706.03762)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "publisher": "arXiv (Vaswani et al., 2017)"
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer Architecture",
+      "aliases": ["Transformer", "Encoder-Decoder", "Decoder-Only", "ViT"],
+      "domain": "ai",
+      "layer": 4,
+      "summary": "A sequence and multimodal architecture replacing recurrence with stacked multi-head self-attention, residual connections, normalization, and position-wise feed-forward blocks.",
+      "sources": [
+        {
+          "label": "Attention Is All You Need (arXiv:1706.03762)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "publisher": "arXiv (Vaswani et al., 2017)"
+        }
+      ]
+    },
+    {
+      "id": "embedding-space",
+      "name": "Vector Embeddings",
+      "aliases": ["Embedding", "Dense Vector", "Latent Representation", "Semantic Vector"],
+      "domain": "ai",
+      "layer": 3,
+      "summary": "Dense numeric vectors learned to map discrete tokens, images, audio, or documents into a continuous geometric space where proximity reflects semantic similarity.",
+      "sources": [
+        {
+          "label": "Efficient Estimation of Word Representations (arXiv:1301.3781)",
+          "url": "https://arxiv.org/abs/1301.3781",
+          "publisher": "arXiv (Mikolov et al., 2013)"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "name": "Large Language Model",
+      "aliases": ["LLM", "Foundation Model", "Autoregressive Model", "Language Model"],
+      "domain": "ai",
+      "layer": 5,
+      "summary": "High-parameter neural language models pre-trained on large text and code corpora for next-token prediction, capable of general-purpose representation and reasoning tasks.",
+      "sources": [
+        {
+          "label": "Language Models are Few-Shot Learners (arXiv:2005.14165)",
+          "url": "https://arxiv.org/abs/2005.14165",
+          "publisher": "arXiv (Brown et al., 2020)"
+        }
+      ]
+    },
+    {
+      "id": "inference-engine",
+      "name": "Model Inference Runtime",
+      "aliases": ["ONNX Runtime", "TensorRT", "vLLM", "Serving Engine", "KV Cache"],
+      "domain": "ai",
+      "layer": 4,
+      "summary": "Optimized runtimes that apply operator fusion, quantization, continuous batching, and KV-cache management to execute trained models within strict latency and memory budgets.",
+      "sources": [
+        {
+          "label": "ONNX Runtime Documentation",
+          "url": "https://onnxruntime.ai/docs/",
+          "publisher": "ONNX Runtime"
+        },
+        {
+          "label": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/",
+          "publisher": "vLLM Project"
+        }
+      ]
+    },
+    {
+      "id": "wal",
+      "name": "Write-Ahead Log",
+      "aliases": ["WAL", "Redo Log", "Journal", "Commit Log", "Append-Only Log"],
+      "domain": "databases",
+      "layer": 0,
+      "summary": "A sequential append-only durability log recording every state mutation before it is applied to main data pages, enabling atomic commits and crash recovery.",
+      "sources": [
+        {
+          "label": "PostgreSQL Write-Ahead Logging (WAL)",
+          "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+          "publisher": "PostgreSQL"
+        }
+      ]
+    },
+    {
+      "id": "b-tree-index",
+      "name": "B+ Tree Index",
+      "aliases": ["B-Tree", "B+ Tree", "Balanced Tree", "Page Index"],
+      "domain": "databases",
+      "layer": 1,
+      "summary": "A self-balancing, page-aligned tree structure optimized for block storage that maintains sorted keys for logarithmic point lookups and fast sequential range scans.",
+      "sources": [
+        {
+          "label": "PostgreSQL B-Tree Index Internals",
+          "url": "https://www.postgresql.org/docs/current/btree.html",
+          "publisher": "PostgreSQL"
+        }
+      ]
+    },
+    {
+      "id": "lsm-tree",
+      "name": "LSM-Tree",
+      "aliases": ["Log-Structured Merge-Tree", "SSTable", "Memtable", "Compaction"],
+      "domain": "databases",
+      "layer": 1,
+      "summary": "A write-optimized storage structure buffering mutations in memory before flushing sorted immutable SSTables to disk and merging them asynchronously via background compaction.",
+      "sources": [
+        {
+          "label": "RocksDB Architecture Overview",
+          "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+          "publisher": "RocksDB / Meta"
+        }
+      ]
+    },
+    {
+      "id": "storage-engine",
+      "name": "Storage Engine",
+      "aliases": ["InnoDB", "RocksDB", "WiredTiger", "Heap Files", "Buffer Pool"],
+      "domain": "databases",
+      "layer": 2,
+      "summary": "The subsystem inside a database responsible for organizing bytes on disk and in buffer pools, coordinating indexing, concurrency control, and crash-safe persistence.",
+      "sources": [
+        {
+          "label": "MySQL InnoDB Storage Engine",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html",
+          "publisher": "Oracle / MySQL"
+        },
+        {
+          "label": "RocksDB Documentation",
+          "url": "https://rocksdb.org/docs/",
+          "publisher": "RocksDB"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Relational Database",
+      "aliases": ["RDBMS", "Database", "PostgreSQL", "MySQL", "SQLite", "ACID DB"],
+      "domain": "databases",
+      "layer": 4,
+      "summary": "A managed data system modeling structured records as tables with schemas, integrity constraints, and ACID transactions for concurrent readers and writers.",
+      "sources": [
+        {
+          "label": "PostgreSQL Official Documentation",
+          "url": "https://www.postgresql.org/docs/current/",
+          "publisher": "PostgreSQL"
+        },
+        {
+          "label": "SQLite Documentation",
+          "url": "https://www.sqlite.org/docs.html",
+          "publisher": "SQLite Consortium"
+        }
+      ]
+    },
+    {
+      "id": "sql-engine",
+      "name": "SQL Query Optimizer",
+      "aliases": ["Query Planner", "SQL", "Cost-Based Optimizer", "Execution Plan"],
+      "domain": "databases",
+      "layer": 3,
+      "summary": "A declarative query compiler that parses SQL, estimates cardinalities from statistics, chooses join orders and index scans, and executes relational operators.",
+      "sources": [
+        {
+          "label": "PostgreSQL Using EXPLAIN",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "publisher": "PostgreSQL"
+        }
+      ]
+    },
+    {
+      "id": "vector-database",
+      "name": "Vector Index / Database",
+      "aliases": ["Vector DB", "HNSW", "ANN Index", "pgvector", "Similarity Search"],
+      "domain": "databases",
+      "layer": 4,
+      "summary": "Specialized storage and approximate nearest-neighbor indexing (such as HNSW or IVF) enabling fast distance queries over high-dimensional embedding vectors.",
+      "sources": [
+        {
+          "label": "Efficient and Robust ANN Search using HNSW (arXiv:1603.09320)",
+          "url": "https://arxiv.org/abs/1603.09320",
+          "publisher": "arXiv (Malkov & Yashunin)"
+        }
+      ]
+    },
+    {
+      "id": "object-storage",
+      "name": "Distributed Object Storage",
+      "aliases": ["Object Store", "Blob Storage", "S3 API", "Bucket Store"],
+      "domain": "databases",
+      "layer": 3,
+      "summary": "Horizontally scalable key-value blob stores designed for immutable files, analytics lakes, backups, and model checkpoints accessed over HTTP APIs rather than POSIX file locks.",
+      "sources": [
+        {
+          "label": "Amazon S3 User Guide",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/",
+          "publisher": "AWS Documentation"
+        }
+      ]
+    },
+    {
+      "id": "ethernet",
+      "name": "Ethernet & Link Layer",
+      "aliases": ["IEEE 802.3", "MAC", "Layer 2", "Switch", "LAN"],
+      "domain": "networking",
+      "layer": 0,
+      "summary": "Link-layer framing, media access, and physical signaling standards (IEEE 802.3) moving frames between directly connected hosts over copper twisted pair or optical fiber.",
+      "sources": [
+        {
+          "label": "IEEE 802.3 Ethernet Working Group",
+          "url": "https://www.ieee802.org/3/",
+          "publisher": "IEEE"
+        }
+      ]
+    },
+    {
+      "id": "ip-protocol",
+      "name": "Internet Protocol (IPv4/IPv6)",
+      "aliases": ["IP", "IPv4", "IPv6", "Packet Routing", "Layer 3", "BGP"],
+      "domain": "networking",
+      "layer": 1,
+      "summary": "A connectionless packet-delivery and addressing layer enabling best-effort forwarding across heterogeneous autonomous networks that form the global internet.",
+      "sources": [
+        {
+          "label": "RFC 8200: Internet Protocol, Version 6 (IPv6)",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8200",
+          "publisher": "IETF"
+        },
+        {
+          "label": "RFC 791: Internet Protocol (IPv4)",
+          "url": "https://datatracker.ietf.org/doc/html/rfc791",
+          "publisher": "IETF"
+        }
+      ]
+    },
+    {
+      "id": "tcp",
+      "name": "TCP Transport Protocol",
+      "aliases": ["TCP", "Transmission Control Protocol", "Congestion Control", "QUIC"],
+      "domain": "networking",
+      "layer": 2,
+      "summary": "A reliable, ordered, byte-stream transport protocol providing flow control, retransmissions, and congestion control atop unreliable packet networks.",
+      "sources": [
+        {
+          "label": "RFC 9293: Transmission Control Protocol",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9293",
+          "publisher": "IETF"
+        }
+      ]
+    },
+    {
+      "id": "tls",
+      "name": "TLS Cryptography",
+      "aliases": ["TLS 1.3", "SSL", "HTTPS Security", "PKI", "X.509"],
+      "domain": "networking",
+      "layer": 3,
+      "summary": "A cryptographic protocol securing network channels with authenticated handshakes, forward-secret key exchange, and authenticated symmetric encryption.",
+      "sources": [
+        {
+          "label": "RFC 8446: The Transport Layer Security (TLS) Protocol v1.3",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8446",
+          "publisher": "IETF"
+        }
+      ]
+    },
+    {
+      "id": "dns",
+      "name": "Domain Name System",
+      "aliases": ["DNS", "Name Resolution", "DNSSEC", "Authoritative Nameserver"],
+      "domain": "networking",
+      "layer": 3,
+      "summary": "A hierarchical, globally cached distributed directory translating human-readable domain names into IP addresses, mail exchangers, and service records.",
+      "sources": [
+        {
+          "label": "RFC 1035: Domain Names - Implementation and Specification",
+          "url": "https://datatracker.ietf.org/doc/html/rfc1035",
+          "publisher": "IETF"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "name": "HTTP Application Protocol",
+      "aliases": ["HTTP/2", "HTTP/3", "HTTPS", "REST", "Web Protocol"],
+      "domain": "networking",
+      "layer": 4,
+      "summary": "The foundational stateless request-response protocol of the web, supporting multiplexed streams, content negotiation, caching headers, and semantic status codes.",
+      "sources": [
+        {
+          "label": "RFC 9110: HTTP Semantics",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+          "publisher": "IETF"
+        }
+      ]
+    },
+    {
+      "id": "rpc",
+      "name": "Remote Procedure Call (RPC)",
+      "aliases": ["gRPC", "Protobuf", "IDL", "JSON-RPC", "Service Call"],
+      "domain": "networking",
+      "layer": 4,
+      "summary": "Structured inter-service messaging patterns using typed schemas and binary or text serialization to invoke operations across process and machine boundaries.",
+      "sources": [
+        {
+          "label": "gRPC Official Documentation",
+          "url": "https://grpc.io/docs/",
+          "publisher": "CNCF / gRPC"
+        }
+      ]
+    },
+    {
+      "id": "consensus-protocol",
+      "name": "Distributed Consensus",
+      "aliases": ["Raft", "Paxos", "Replicated State Machine", "Quorum", "etcd"],
+      "domain": "networking",
+      "layer": 3,
+      "summary": "Fault-tolerant agreement protocols enabling a cluster of nodes to elect leaders and maintain an identical ordered log despite crashes and network partitions.",
+      "sources": [
+        {
+          "label": "In Search of an Understandable Consensus Algorithm (Raft)",
+          "url": "https://raft.github.io/raft.pdf",
+          "publisher": "Ongaro & Ousterhout"
+        }
+      ]
+    },
+    {
+      "id": "load-balancer",
+      "name": "Load Balancer & Reverse Proxy",
+      "aliases": ["Envoy", "NGINX", "HAProxy", "Ingress", "L4/L7 Proxy"],
+      "domain": "networking",
+      "layer": 5,
+      "summary": "Network intermediaries distributing incoming traffic across healthy backend instances while terminating TLS, enforcing rate limits, and routing by path or host.",
+      "sources": [
+        {
+          "label": "Envoy Proxy Documentation",
+          "url": "https://www.envoyproxy.io/docs/envoy/latest/",
+          "publisher": "CNCF / Envoy"
+        }
+      ]
+    },
+    {
+      "id": "hypervisor",
+      "name": "Hypervisor",
+      "aliases": ["VMM", "KVM", "Xen", "ESXi", "Hardware Virtualization"],
+      "domain": "cloud",
+      "layer": 1,
+      "summary": "Software or firmware leveraging hardware virtualization extensions to partition a physical host into isolated virtual machines with emulated or paravirtualized devices.",
+      "sources": [
+        {
+          "label": "Linux KVM Documentation",
+          "url": "https://docs.kernel.org/virt/kvm/",
+          "publisher": "kernel.org"
+        }
+      ]
+    },
+    {
+      "id": "virtual-machine",
+      "name": "Virtual Machine",
+      "aliases": ["VM", "Guest OS", "EC2 Instance", "Compute Instance", "QEMU"],
+      "domain": "cloud",
+      "layer": 2,
+      "summary": "An isolated software emulation of a complete computer running its own guest operating system kernel on virtualized CPUs, memory, disks, and network interfaces.",
+      "sources": [
+        {
+          "label": "QEMU System Emulator Documentation",
+          "url": "https://www.qemu.org/docs/master/",
+          "publisher": "QEMU Project"
+        }
+      ]
+    },
+    {
+      "id": "oci-runtime",
+      "name": "Container Runtime (OCI)",
+      "aliases": ["runc", "containerd", "CRI-O", "OCI", "Namespaces", "cgroups"],
+      "domain": "cloud",
+      "layer": 2,
+      "summary": "Low-level runtime specifications and daemons configuring OS kernel namespaces, control groups, and layered union filesystems to launch isolated container processes.",
+      "sources": [
+        {
+          "label": "OCI Runtime Specification",
+          "url": "https://github.com/opencontainers/runtime-spec",
+          "publisher": "Open Container Initiative"
+        }
+      ]
+    },
+    {
+      "id": "linux-container",
+      "name": "Linux Container",
+      "aliases": ["Container", "Docker", "OCI Image", "Containerized Workload"],
+      "domain": "cloud",
+      "layer": 3,
+      "summary": "A lightweight, immutable application package bundled with its user-space dependencies that shares the host OS kernel while isolating filesystem, PID, and network views.",
+      "sources": [
+        {
+          "label": "OCI Image Specification",
+          "url": "https://github.com/opencontainers/image-spec",
+          "publisher": "Open Container Initiative"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "aliases": ["K8s", "Container Orchestrator", "Control Plane", "kubelet"],
+      "domain": "cloud",
+      "layer": 4,
+      "summary": "A declarative container orchestration system whose control plane continuously reconciles desired cluster state—scheduling workloads, managing service discovery, and handling rollouts.",
+      "sources": [
+        {
+          "label": "Kubernetes Concepts Documentation",
+          "url": "https://kubernetes.io/docs/concepts/",
+          "publisher": "CNCF / Kubernetes"
+        }
+      ]
+    },
+    {
+      "id": "service-mesh",
+      "name": "Service Mesh",
+      "aliases": ["Istio", "Linkerd", "Sidecar Proxy", "mTLS Mesh"],
+      "domain": "cloud",
+      "layer": 4,
+      "summary": "An infrastructure layer mediating service-to-service communication with mutual TLS, traffic splitting, retries, and fine-grained telemetry outside application business logic.",
+      "sources": [
+        {
+          "label": "Istio Documentation",
+          "url": "https://istio.io/latest/docs/",
+          "publisher": "CNCF / Istio"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure-as-code",
+      "name": "Infrastructure as Code",
+      "aliases": ["IaC", "Terraform", "OpenTofu", "Declarative Provisioning"],
+      "domain": "cloud",
+      "layer": 5,
+      "summary": "Machine-readable, version-controlled definitions that plan, provision, and reconcile cloud networks, compute pools, and managed storage without manual console changes.",
+      "sources": [
+        {
+          "label": "OpenTofu Documentation",
+          "url": "https://opentofu.org/docs/",
+          "publisher": "Linux Foundation / OpenTofu"
+        }
+      ]
+    },
+    {
+      "id": "observability-stack",
+      "name": "Telemetry & Observability",
+      "aliases": ["OpenTelemetry", "Prometheus", "Distributed Tracing", "OTel", "Metrics"],
+      "domain": "cloud",
+      "layer": 5,
+      "summary": "Standardized collection and querying of structured logs, numeric metrics, and distributed traces used to diagnose latency bottlenecks and failures across cloud services.",
+      "sources": [
+        {
+          "label": "OpenTelemetry Documentation",
+          "url": "https://opentelemetry.io/docs/",
+          "publisher": "CNCF / OpenTelemetry"
+        }
+      ]
+    },
+    {
+      "id": "microcontroller",
+      "name": "Microcontroller (MCU)",
+      "aliases": ["MCU", "ARM Cortex-M", "STM32", "ESP32", "AVR"],
+      "domain": "robotics",
+      "layer": 0,
+      "summary": "A single-chip computer integrating a low-power CPU core, SRAM, flash memory, timers, ADCs, and serial peripherals for deterministic, cost-sensitive embedded control.",
+      "sources": [
+        {
+          "label": "Arm Cortex-M Architecture Overview",
+          "url": "https://developer.arm.com/Processors/Cortex-M4",
+          "publisher": "Arm"
+        }
+      ]
+    },
+    {
+      "id": "embedded-processor",
+      "name": "Embedded Processor / SoC",
+      "aliases": ["SoC", "Embedded CPU", "Jetson", "Cortex-A", "DSP"],
+      "domain": "robotics",
+      "layer": 1,
+      "summary": "System-on-chip silicon combining application cores, real-time cores, image signal processors, and hardware accelerators under strict thermal and power envelopes.",
+      "sources": [
+        {
+          "label": "Arm Cortex-R Real-Time Processors",
+          "url": "https://developer.arm.com/documentation",
+          "publisher": "Arm"
+        }
+      ]
+    },
+    {
+      "id": "rtos",
+      "name": "Real-Time Operating System",
+      "aliases": ["RTOS", "FreeRTOS", "Zephyr", "Hard Real-Time", "Determinism"],
+      "domain": "robotics",
+      "layer": 2,
+      "summary": "A minimal, deterministic kernel guaranteeing bounded interrupt latency and predictable priority-based scheduling for safety-critical and timing-sensitive embedded workloads.",
+      "sources": [
+        {
+          "label": "Zephyr Project Documentation",
+          "url": "https://docs.zephyrproject.org/",
+          "publisher": "Linux Foundation / Zephyr"
+        },
+        {
+          "label": "FreeRTOS Documentation",
+          "url": "https://www.freertos.org/Documentation/RTOS_book.html",
+          "publisher": "FreeRTOS"
+        }
+      ]
+    },
+    {
+      "id": "actuator",
+      "name": "Actuator & Motor Drive",
+      "aliases": ["BLDC", "Servo", "Stepper Motor", "PWM Drive", "ESC"],
+      "domain": "robotics",
+      "layer": 0,
+      "summary": "Electromechanical or hydraulic assemblies and power electronics that convert electrical control commands into calibrated torque, force, or linear displacement.",
+      "sources": [
+        {
+          "label": "IEEE Robotics & Automation Society",
+          "url": "https://www.ieee-ras.org/",
+          "publisher": "IEEE RAS"
+        }
+      ]
+    },
+    {
+      "id": "pid-control",
+      "name": "Feedback Control (PID / MPC)",
+      "aliases": ["PID", "Closed-Loop Control", "MPC", "Control Theory", "Servo Loop"],
+      "domain": "robotics",
+      "layer": 2,
+      "summary": "Mathematical feedback algorithms computing corrective actuator outputs from measured error between target setpoints and live sensor readings to preserve stability.",
+      "sources": [
+        {
+          "label": "MIT OCW: Feedback Systems",
+          "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/",
+          "publisher": "MIT OCW"
+        }
+      ]
+    },
+    {
+      "id": "sensor-fusion",
+      "name": "Sensor Fusion & State Estimation",
+      "aliases": ["Kalman Filter", "EKF", "SLAM", "IMU Fusion", "LiDAR", "Odometry"],
+      "domain": "robotics",
+      "layer": 3,
+      "summary": "Probabilistic filtering methods—such as extended Kalman filters and factor-graph SLAM—combining noisy IMU, camera, encoder, and LiDAR data into coherent pose estimates.",
+      "sources": [
+        {
+          "label": "ROS 2 Navigation (Nav2) Concepts",
+          "url": "https://docs.nav2.org/concepts/index.html",
+          "publisher": "Open Robotics / Nav2"
+        }
+      ]
+    },
+    {
+      "id": "robot-controller",
+      "name": "Robot Controller",
+      "aliases": ["Flight Controller", "Motion Controller", "Autonomy Compute", "PLC"],
+      "domain": "robotics",
+      "layer": 3,
+      "summary": "The central embedded computing node that coordinates kinematics, trajectory planning, safety interlocks, and deterministic high-frequency feedback loops for a robotic platform.",
+      "sources": [
+        {
+          "label": "ros2_control Framework Documentation",
+          "url": "https://control.ros.org/",
+          "publisher": "Open Robotics"
+        }
+      ]
+    },
+    {
+      "id": "ros2-middleware",
+      "name": "Robotics Middleware (ROS 2)",
+      "aliases": ["ROS 2", "DDS", "Robot Operating System", "Publish-Subscribe"],
+      "domain": "robotics",
+      "layer": 4,
+      "summary": "A distributed publish-subscribe middleware layer built atop DDS that standardizes message schemas, discovery, transforms, and simulation integration across robot subsystems.",
+      "sources": [
+        {
+          "label": "ROS 2 Official Documentation",
+          "url": "https://docs.ros.org/",
+          "publisher": "Open Robotics"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-logic-transistor",
+      "source": "logic-gate",
+      "target": "transistor",
+      "type": "uses",
+      "explanation": "Logic gates wire complementary MOSFET transistors into switch networks realizing Boolean functions."
+    },
+    {
+      "id": "e-transistor-logic",
+      "source": "transistor",
+      "target": "logic-gate",
+      "type": "enables",
+      "explanation": "Fast, low-leakage MOSFET switching enables compact digital logic gates at nanometer scales."
+    },
+    {
+      "id": "e-cpu-logic",
+      "source": "cpu",
+      "target": "logic-gate",
+      "type": "uses",
+      "explanation": "A CPU's ALUs, decoders, pipelines, and registers are constructed from billions of logic gates."
+    },
+    {
+      "id": "e-cpu-isa",
+      "source": "cpu",
+      "target": "isa",
+      "type": "implements",
+      "explanation": "Each CPU microarchitecture physically implements a specific instruction set architecture contract."
+    },
+    {
+      "id": "e-cpu-mem",
+      "source": "cpu",
+      "target": "memory-hierarchy",
+      "type": "uses",
+      "explanation": "CPU execution units rely on L1–L3 SRAM caches and DRAM channels to minimize memory stall cycles."
+    },
+    {
+      "id": "e-cpu-bus",
+      "source": "cpu",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "The CPU exchanges data and interrupts with storage, GPUs, and peripherals over PCIe and system buses."
+    },
+    {
+      "id": "e-gpu-logic",
+      "source": "gpu",
+      "target": "logic-gate",
+      "type": "uses",
+      "explanation": "Streaming multiprocessors and tensor cores are built from dense arrays of arithmetic logic circuits."
+    },
+    {
+      "id": "e-gpu-parallel",
+      "source": "gpu",
+      "target": "parallel-computing",
+      "type": "enables",
+      "explanation": "GPUs provide thousands of SIMT arithmetic lanes that make data-parallel computing practical at scale."
+    },
+    {
+      "id": "e-gpu-bus",
+      "source": "gpu",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "Discrete GPUs transfer host memory buffers and command queues over high-bandwidth interconnects like PCIe and NVLink."
+    },
+    {
+      "id": "e-gpu-mem",
+      "source": "gpu",
+      "target": "memory-hierarchy",
+      "type": "uses",
+      "explanation": "GPUs pair high-bandwidth memory (HBM/GDDR) with on-chip shared SRAM to feed parallel compute units."
+    },
+    {
+      "id": "e-tpu-parallel",
+      "source": "tpu",
+      "target": "parallel-computing",
+      "type": "enables",
+      "explanation": "Systolic arrays inside TPUs and NPUs execute massive matrix multiplications in parallel per clock cycle."
+    },
+    {
+      "id": "e-tpu-bus",
+      "source": "tpu",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "Multi-chip tensor pods exchange gradients and activations across dedicated high-speed interconnects."
+    },
+    {
+      "id": "e-fpga-logic",
+      "source": "fpga",
+      "target": "logic-gate",
+      "type": "abstracts",
+      "explanation": "Programmable lookup tables abstract custom digital logic without fabricating a fixed ASIC mask."
+    },
+    {
+      "id": "e-bootloader-isa",
+      "source": "bootloader",
+      "target": "isa",
+      "type": "executes_on",
+      "explanation": "Power-on firmware runs in the processor's native ISA before any operating system memory map exists."
+    },
+    {
+      "id": "e-bootloader-os",
+      "source": "bootloader",
+      "target": "os-kernel",
+      "type": "orchestrates",
+      "explanation": "The bootloader initializes memory, validates boot images, and jumps into the operating system kernel."
+    },
+    {
+      "id": "e-os-hal",
+      "source": "os-kernel",
+      "target": "hal",
+      "type": "abstracts",
+      "explanation": "An operating system exposes hardware capabilities through a portable hardware abstraction layer."
+    },
+    {
+      "id": "e-hal-bus",
+      "source": "hal",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "The hardware abstraction layer accesses platform registers, timers, and interrupt controllers across system buses."
+    },
+    {
+      "id": "e-os-driver",
+      "source": "os-kernel",
+      "target": "device-driver",
+      "type": "orchestrates",
+      "explanation": "The kernel loads, binds, and invokes device drivers to handle hardware events and I/O queues."
+    },
+    {
+      "id": "e-driver-hal",
+      "source": "device-driver",
+      "target": "hal",
+      "type": "uses",
+      "explanation": "Device drivers call HAL primitives for portable MMIO reads, DMA mapping, and interrupt registration."
+    },
+    {
+      "id": "e-driver-bus",
+      "source": "device-driver",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "Drivers issue register commands and DMA descriptors directly to devices over PCIe, USB, SPI, or I2C."
+    },
+    {
+      "id": "e-os-vm",
+      "source": "os-kernel",
+      "target": "virtual-memory",
+      "type": "uses",
+      "explanation": "Modern kernels maintain page tables and fault handlers to isolate processes and overcommit RAM safely."
+    },
+    {
+      "id": "e-vm-mem",
+      "source": "virtual-memory",
+      "target": "memory-hierarchy",
+      "type": "abstracts",
+      "explanation": "Virtual memory presents contiguous private address spaces mapped onto fragmented physical DRAM frames."
+    },
+    {
+      "id": "e-os-sched",
+      "source": "os-kernel",
+      "target": "process-scheduler",
+      "type": "uses",
+      "explanation": "The kernel delegates CPU time-slicing and core placement decisions to its process scheduler."
+    },
+    {
+      "id": "e-sched-cpu",
+      "source": "process-scheduler",
+      "target": "cpu",
+      "type": "orchestrates",
+      "explanation": "The scheduler dispatches runnable threads across available physical CPU cores and SMT siblings."
+    },
+    {
+      "id": "e-syscall-os",
+      "source": "syscall-interface",
+      "target": "os-kernel",
+      "type": "abstracts",
+      "explanation": "System calls provide a stable, privilege-checked gateway into operating system kernel services."
+    },
+    {
+      "id": "e-os-fs",
+      "source": "os-kernel",
+      "target": "filesystem",
+      "type": "uses",
+      "explanation": "The kernel's VFS subsystem coordinates mounted filesystems, page caches, and permission checks."
+    },
+    {
+      "id": "e-fs-driver",
+      "source": "filesystem",
+      "target": "device-driver",
+      "type": "uses",
+      "explanation": "Filesystems submit block read and write requests to NVMe, SATA, or flash storage device drivers."
+    },
+    {
+      "id": "e-lang-compiler",
+      "source": "programming-language",
+      "target": "compiler",
+      "type": "transforms_into",
+      "explanation": "Source programs written in compiled languages are fed into compilers for validation and lowering."
+    },
+    {
+      "id": "e-compiler-ir",
+      "source": "compiler",
+      "target": "llvm-ir",
+      "type": "transforms_into",
+      "explanation": "Modern compiler frontends lower abstract syntax trees into an SSA intermediate representation for optimization."
+    },
+    {
+      "id": "e-ir-machine",
+      "source": "llvm-ir",
+      "target": "machine-code",
+      "type": "transforms_into",
+      "explanation": "Target backends perform instruction selection and register allocation to emit native machine code."
+    },
+    {
+      "id": "e-compiler-machine",
+      "source": "compiler",
+      "target": "machine-code",
+      "type": "transforms_into",
+      "explanation": "Ahead-of-time compilers translate high-level source programs directly into target machine code."
+    },
+    {
+      "id": "e-machine-isa",
+      "source": "machine-code",
+      "target": "isa",
+      "type": "executes_on",
+      "explanation": "Binary machine instructions are encoded for and decoded by a conforming instruction set architecture."
+    },
+    {
+      "id": "e-linker-machine",
+      "source": "linker-loader",
+      "target": "machine-code",
+      "type": "uses",
+      "explanation": "Linkers stitch compiled object files together and resolve symbol references inside native binaries."
+    },
+    {
+      "id": "e-linker-syscall",
+      "source": "linker-loader",
+      "target": "syscall-interface",
+      "type": "uses",
+      "explanation": "Dynamic loaders invoke OS mmap and protection syscalls to map executable segments and shared libraries."
+    },
+    {
+      "id": "e-compiler-bytecode",
+      "source": "compiler",
+      "target": "bytecode-vm",
+      "type": "transforms_into",
+      "explanation": "Managed and portable language toolchains compile source code into bytecode targeting a virtual machine."
+    },
+    {
+      "id": "e-bytecode-syscall",
+      "source": "bytecode-vm",
+      "target": "syscall-interface",
+      "type": "uses",
+      "explanation": "Virtual machines rely on host OS system calls for file I/O, threading, memory mapping, and sockets."
+    },
+    {
+      "id": "e-bytecode-gc",
+      "source": "bytecode-vm",
+      "target": "runtime-gc",
+      "type": "uses",
+      "explanation": "Most bytecode runtimes integrate garbage collection to reclaim unreachable heap allocations automatically."
+    },
+    {
+      "id": "e-gc-vm",
+      "source": "runtime-gc",
+      "target": "virtual-memory",
+      "type": "uses",
+      "explanation": "Garbage collectors allocate arenas, mark pages, and release unused memory back to the OS virtual memory manager."
+    },
+    {
+      "id": "e-browser-bytecode",
+      "source": "web-browser",
+      "target": "bytecode-vm",
+      "type": "uses",
+      "explanation": "Browsers embed JavaScript and WebAssembly execution engines to run sandboxed client-side code."
+    },
+    {
+      "id": "e-browser-http",
+      "source": "web-browser",
+      "target": "http",
+      "type": "communicates_via",
+      "explanation": "Browsers fetch documents, scripts, stylesheets, and API payloads over HTTP/2 and HTTP/3."
+    },
+    {
+      "id": "e-browser-gpu",
+      "source": "web-browser",
+      "target": "gpu",
+      "type": "uses",
+      "explanation": "Browser compositors offload layer blending, 2D canvas, and WebGL/WebGPU workloads to the GPU."
+    },
+    {
+      "id": "e-vcs-fs",
+      "source": "version-control",
+      "target": "filesystem",
+      "type": "stores_with",
+      "explanation": "Version control tools persist content-addressed blobs, trees, and commit objects inside local filesystems."
+    },
+    {
+      "id": "e-vcs-http",
+      "source": "version-control",
+      "target": "http",
+      "type": "communicates_via",
+      "explanation": "Distributed repositories commonly synchronize commits and packfiles with remotes over HTTPS."
+    },
+    {
+      "id": "e-cuda-gpu",
+      "source": "cuda-kernel",
+      "target": "gpu",
+      "type": "executes_on",
+      "explanation": "Compute kernels are launched across GPU thread blocks and warps for high-throughput tensor and matrix math."
+    },
+    {
+      "id": "e-cuda-parallel",
+      "source": "cuda-kernel",
+      "target": "parallel-computing",
+      "type": "implements",
+      "explanation": "Kernel programming models implement explicit SIMT parallelism, shared memory tiling, and barrier synchronization."
+    },
+    {
+      "id": "e-nn-parallel",
+      "source": "neural-network",
+      "target": "parallel-computing",
+      "type": "uses",
+      "explanation": "Training and serving deep networks depend on massively parallel matrix multiplications and element-wise ops."
+    },
+    {
+      "id": "e-nn-cuda",
+      "source": "neural-network",
+      "target": "cuda-kernel",
+      "type": "executes_on",
+      "explanation": "ML frameworks dispatch tensor operators down to fused GPU compute kernels."
+    },
+    {
+      "id": "e-nn-backprop",
+      "source": "neural-network",
+      "target": "backpropagation",
+      "type": "uses",
+      "explanation": "Neural networks update weights by minimizing loss functions using reverse-mode backpropagation gradients."
+    },
+    {
+      "id": "e-backprop-parallel",
+      "source": "backpropagation",
+      "target": "parallel-computing",
+      "type": "uses",
+      "explanation": "Backward passes mirror forward matrix operations and run in parallel across accelerators during training."
+    },
+    {
+      "id": "e-transformer-attention",
+      "source": "transformer",
+      "target": "attention-mechanism",
+      "type": "uses",
+      "explanation": "Transformer layers center on multi-head scaled dot-product self-attention to mix information across tokens."
+    },
+    {
+      "id": "e-transformer-nn",
+      "source": "transformer",
+      "target": "neural-network",
+      "type": "implements",
+      "explanation": "The Transformer is a deep neural network architecture stacking attention, normalization, and MLP blocks."
+    },
+    {
+      "id": "e-attention-parallel",
+      "source": "attention-mechanism",
+      "target": "parallel-computing",
+      "type": "uses",
+      "explanation": "Unlike sequential recurrence, attention computes pairwise token interactions as parallel matrix multiplies."
+    },
+    {
+      "id": "e-transformer-embed",
+      "source": "transformer",
+      "target": "embedding-space",
+      "type": "uses",
+      "explanation": "Transformers project input tokens and positions into dense embedding vectors before entering attention layers."
+    },
+    {
+      "id": "e-llm-transformer",
+      "source": "llm",
+      "target": "transformer",
+      "type": "implements",
+      "explanation": "Modern large language models scale decoder-only Transformer blocks to billions of trained parameters."
+    },
+    {
+      "id": "e-llm-inference",
+      "source": "llm",
+      "target": "inference-engine",
+      "type": "executes_on",
+      "explanation": "Production LLMs are served through inference runtimes managing KV caches, batching, and quantization."
+    },
+    {
+      "id": "e-inference-cuda",
+      "source": "inference-engine",
+      "target": "cuda-kernel",
+      "type": "uses",
+      "explanation": "Serving engines call fused attention and quantized matmul kernels to minimize token generation latency."
+    },
+    {
+      "id": "e-inference-tpu",
+      "source": "inference-engine",
+      "target": "tpu",
+      "type": "executes_on",
+      "explanation": "Inference runtimes can target dedicated tensor accelerators (TPUs/NPUs) for lower power per token."
+    },
+    {
+      "id": "e-db-storage",
+      "source": "database",
+      "target": "storage-engine",
+      "type": "stores_with",
+      "explanation": "Databases delegate physical page layouts, buffer pools, and durable record persistence to a storage engine."
+    },
+    {
+      "id": "e-db-sql",
+      "source": "database",
+      "target": "sql-engine",
+      "type": "uses",
+      "explanation": "Relational databases parse, optimize, and execute declarative queries through a SQL query optimizer."
+    },
+    {
+      "id": "e-sql-btree",
+      "source": "sql-engine",
+      "target": "b-tree-index",
+      "type": "uses",
+      "explanation": "Query planners select B+ Tree index scans when predicates can efficiently narrow sorted key ranges."
+    },
+    {
+      "id": "e-storage-wal",
+      "source": "storage-engine",
+      "target": "wal",
+      "type": "uses",
+      "explanation": "Storage engines append mutations to a write-ahead log before modifying data pages to guarantee crash recovery."
+    },
+    {
+      "id": "e-storage-btree",
+      "source": "storage-engine",
+      "target": "b-tree-index",
+      "type": "uses",
+      "explanation": "Read-heavy relational engines organize tables and secondary indexes as page-aligned B+ Trees."
+    },
+    {
+      "id": "e-storage-lsm",
+      "source": "storage-engine",
+      "target": "lsm-tree",
+      "type": "uses",
+      "explanation": "Write-heavy storage engines such as RocksDB use LSM-Trees to turn random writes into sequential SSTable flushes."
+    },
+    {
+      "id": "e-wal-fs",
+      "source": "wal",
+      "target": "filesystem",
+      "type": "stores_with",
+      "explanation": "Write-ahead logs flush sequential records via filesystem fsync operations down to non-volatile storage."
+    },
+    {
+      "id": "e-storage-fs",
+      "source": "storage-engine",
+      "target": "filesystem",
+      "type": "stores_with",
+      "explanation": "Most storage engines store data files and page segments atop the OS filesystem or direct block I/O."
+    },
+    {
+      "id": "e-vectordb-embed",
+      "source": "vector-database",
+      "target": "embedding-space",
+      "type": "stores_with",
+      "explanation": "Vector indexes persist high-dimensional dense embeddings for semantic nearest-neighbor retrieval."
+    },
+    {
+      "id": "e-vectordb-storage",
+      "source": "vector-database",
+      "target": "storage-engine",
+      "type": "stores_with",
+      "explanation": "Hybrid vector stores pair graph or IVF indexes with durable storage engines for metadata filtering."
+    },
+    {
+      "id": "e-objstore-fs",
+      "source": "object-storage",
+      "target": "filesystem",
+      "type": "stores_with",
+      "explanation": "Underlying storage nodes persist erasure-coded object chunks on local filesystems and raw block drives."
+    },
+    {
+      "id": "e-objstore-http",
+      "source": "object-storage",
+      "target": "http",
+      "type": "communicates_via",
+      "explanation": "Clients read and write immutable blobs against object storage using stateless RESTful HTTP APIs."
+    },
+    {
+      "id": "e-ip-eth",
+      "source": "ip-protocol",
+      "target": "ethernet",
+      "type": "communicates_via",
+      "explanation": "IP packets are encapsulated inside link-layer frames such as Ethernet to traverse each local network hop."
+    },
+    {
+      "id": "e-tcp-ip",
+      "source": "tcp",
+      "target": "ip-protocol",
+      "type": "communicates_via",
+      "explanation": "TCP segments ride inside IP packets while adding sequence numbers, acknowledgments, and congestion control."
+    },
+    {
+      "id": "e-tls-tcp",
+      "source": "tls",
+      "target": "tcp",
+      "type": "communicates_via",
+      "explanation": "TLS negotiates encryption and authentication over reliable transport streams such as TCP."
+    },
+    {
+      "id": "e-http-tls",
+      "source": "http",
+      "target": "tls",
+      "type": "uses",
+      "explanation": "HTTPS wraps HTTP semantics inside TLS to protect confidentiality, integrity, and server identity."
+    },
+    {
+      "id": "e-http-tcp",
+      "source": "http",
+      "target": "tcp",
+      "type": "communicates_via",
+      "explanation": "HTTP/1.1 and HTTP/2 rely on TCP connections for ordered request and response framing."
+    },
+    {
+      "id": "e-dns-ip",
+      "source": "dns",
+      "target": "ip-protocol",
+      "type": "abstracts",
+      "explanation": "DNS abstracts numeric IP addresses behind hierarchical, memorable domain names."
+    },
+    {
+      "id": "e-rpc-http",
+      "source": "rpc",
+      "target": "http",
+      "type": "communicates_via",
+      "explanation": "Modern RPC frameworks such as gRPC multiplex typed service calls over HTTP/2 streams."
+    },
+    {
+      "id": "e-lb-http",
+      "source": "load-balancer",
+      "target": "http",
+      "type": "communicates_via",
+      "explanation": "Layer-7 reverse proxies inspect HTTP headers and paths to balance requests across healthy backends."
+    },
+    {
+      "id": "e-lb-tls",
+      "source": "load-balancer",
+      "target": "tls",
+      "type": "uses",
+      "explanation": "Edge load balancers commonly terminate client TLS certificates and re-encrypt traffic to upstream services."
+    },
+    {
+      "id": "e-lb-dns",
+      "source": "load-balancer",
+      "target": "dns",
+      "type": "uses",
+      "explanation": "Load balancers discover upstream clusters and clients locate edge VIPs via DNS resolution."
+    },
+    {
+      "id": "e-consensus-rpc",
+      "source": "consensus-protocol",
+      "target": "rpc",
+      "type": "communicates_via",
+      "explanation": "Raft and Paxos peers exchange vote requests and log replication entries over cluster RPCs."
+    },
+    {
+      "id": "e-consensus-wal",
+      "source": "consensus-protocol",
+      "target": "wal",
+      "type": "stores_with",
+      "explanation": "Consensus nodes persist term votes and committed log entries to a durable write-ahead log before replying."
+    },
+    {
+      "id": "e-hypervisor-cpu",
+      "source": "hypervisor",
+      "target": "cpu",
+      "type": "executes_on",
+      "explanation": "Type-1 hypervisors run directly on physical CPUs using hardware virtualization extensions (VT-x / AMD-V)."
+    },
+    {
+      "id": "e-vm-hypervisor",
+      "source": "virtual-machine",
+      "target": "hypervisor",
+      "type": "executes_on",
+      "explanation": "Each virtual machine executes isolated guest code scheduled and trap-managed by the host hypervisor."
+    },
+    {
+      "id": "e-vm-os",
+      "source": "virtual-machine",
+      "target": "os-kernel",
+      "type": "orchestrates",
+      "explanation": "A virtual machine boots and isolates a complete guest operating system kernel of its own."
+    },
+    {
+      "id": "e-oci-os",
+      "source": "oci-runtime",
+      "target": "os-kernel",
+      "type": "uses",
+      "explanation": "OCI runtimes invoke Linux kernel namespaces, cgroups, and seccomp filters to isolate processes."
+    },
+    {
+      "id": "e-container-oci",
+      "source": "linux-container",
+      "target": "oci-runtime",
+      "type": "executes_on",
+      "explanation": "Container images are unpacked and launched as isolated process trees by an OCI-compliant runtime."
+    },
+    {
+      "id": "e-container-vm",
+      "source": "linux-container",
+      "target": "virtual-machine",
+      "type": "executes_on",
+      "explanation": "In cloud environments, container hosts are frequently deployed atop virtual machines for multi-tenant isolation."
+    },
+    {
+      "id": "e-k8s-container",
+      "source": "kubernetes",
+      "target": "linux-container",
+      "type": "orchestrates",
+      "explanation": "Kubernetes schedules, restarts, scales, and connects containerized workloads across fleets of worker nodes."
+    },
+    {
+      "id": "e-k8s-consensus",
+      "source": "kubernetes",
+      "target": "consensus-protocol",
+      "type": "uses",
+      "explanation": "The Kubernetes control plane persists authoritative cluster state in etcd, backed by Raft consensus."
+    },
+    {
+      "id": "e-mesh-k8s",
+      "source": "service-mesh",
+      "target": "kubernetes",
+      "type": "orchestrates",
+      "explanation": "Service meshes inject sidecar or ambient proxies into Kubernetes workloads to govern east-west traffic."
+    },
+    {
+      "id": "e-mesh-lb",
+      "source": "service-mesh",
+      "target": "load-balancer",
+      "type": "uses",
+      "explanation": "Data planes inside service meshes run lightweight proxies like Envoy for retries, mTLS, and load balancing."
+    },
+    {
+      "id": "e-iac-k8s",
+      "source": "infrastructure-as-code",
+      "target": "kubernetes",
+      "type": "orchestrates",
+      "explanation": "Declarative IaC tooling provisions underlying clusters, networks, and baseline Kubernetes control planes."
+    },
+    {
+      "id": "e-iac-vm",
+      "source": "infrastructure-as-code",
+      "target": "virtual-machine",
+      "type": "orchestrates",
+      "explanation": "IaC plans create, update, and destroy virtual machine fleets alongside VPCs and security policies."
+    },
+    {
+      "id": "e-obs-k8s",
+      "source": "observability-stack",
+      "target": "kubernetes",
+      "type": "uses",
+      "explanation": "Telemetry agents run across cluster nodes to scrape pod metrics, logs, and distributed traces."
+    },
+    {
+      "id": "e-obs-rpc",
+      "source": "observability-stack",
+      "target": "rpc",
+      "type": "communicates_via",
+      "explanation": "OpenTelemetry collectors export structured trace spans and metrics via OTLP over gRPC or HTTP."
+    },
+    {
+      "id": "e-mcu-isa",
+      "source": "microcontroller",
+      "target": "isa",
+      "type": "implements",
+      "explanation": "Microcontrollers integrate compact RISC cores implementing instruction sets such as Arm Cortex-M or RISC-V."
+    },
+    {
+      "id": "e-mcu-bus",
+      "source": "microcontroller",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "MCUs interface directly with sensors and motor controllers over SPI, I2C, UART, and CAN buses."
+    },
+    {
+      "id": "e-embproc-cpu",
+      "source": "embedded-processor",
+      "target": "cpu",
+      "type": "uses",
+      "explanation": "Embedded SoCs integrate general-purpose CPU cores alongside DSPs and specialized real-time subsystems."
+    },
+    {
+      "id": "e-rtos-mcu",
+      "source": "rtos",
+      "target": "microcontroller",
+      "type": "executes_on",
+      "explanation": "Real-time operating systems run directly on resource-constrained MCUs with deterministic interrupt response."
+    },
+    {
+      "id": "e-rtos-hal",
+      "source": "rtos",
+      "target": "hal",
+      "type": "abstracts",
+      "explanation": "RTOS board support packages abstract MCU timers, DMA channels, and pin muxing behind driver APIs."
+    },
+    {
+      "id": "e-robotctrl-embproc",
+      "source": "robot-controller",
+      "target": "embedded-processor",
+      "type": "executes_on",
+      "explanation": "Robot controllers execute kinematics, safety monitoring, and real-time control loops on embedded processors."
+    },
+    {
+      "id": "e-robotctrl-rtos",
+      "source": "robot-controller",
+      "target": "rtos",
+      "type": "uses",
+      "explanation": "Hard real-time control loops rely on an RTOS to guarantee bounded jitter between sensor sampling and actuation."
+    },
+    {
+      "id": "e-robotctrl-pid",
+      "source": "robot-controller",
+      "target": "pid-control",
+      "type": "uses",
+      "explanation": "Motion controllers run nested PID or model-predictive feedback loops to track commanded positions and velocities."
+    },
+    {
+      "id": "e-pid-actuator",
+      "source": "pid-control",
+      "target": "actuator",
+      "type": "controls",
+      "explanation": "Feedback controllers adjust PWM duty cycles or torque setpoints driving motors, servos, and valves."
+    },
+    {
+      "id": "e-fusion-pid",
+      "source": "sensor-fusion",
+      "target": "pid-control",
+      "type": "enables",
+      "explanation": "Clean state estimates from sensor fusion provide the feedback signal required by closed-loop controllers."
+    },
+    {
+      "id": "e-fusion-bus",
+      "source": "sensor-fusion",
+      "target": "hardware-bus",
+      "type": "communicates_via",
+      "explanation": "Perception pipelines ingest IMU, encoder, camera, and LiDAR streams over Ethernet, CAN, or SPI."
+    },
+    {
+      "id": "e-ros2-os",
+      "source": "ros2-middleware",
+      "target": "os-kernel",
+      "type": "executes_on",
+      "explanation": "ROS 2 companion nodes commonly run on Linux user space atop real-time kernel patches for perception and planning."
+    },
+    {
+      "id": "e-ros2-ctrl",
+      "source": "ros2-middleware",
+      "target": "robot-controller",
+      "type": "orchestrates",
+      "explanation": "ROS 2 distributes high-level navigation goals, trajectories, and parameter updates to low-level robot controllers."
+    },
+    {
+      "id": "e-ros2-fusion",
+      "source": "ros2-middleware",
+      "target": "sensor-fusion",
+      "type": "uses",
+      "explanation": "Autonomy stacks inside ROS 2 coordinate SLAM, odometry, and sensor fusion nodes over typed topics."
+    },
+    {
+      "id": "e-ros2-rpc",
+      "source": "ros2-middleware",
+      "target": "rpc",
+      "type": "communicates_via",
+      "explanation": "Beyond pub-sub topics, ROS 2 exposes typed request-response services and cancellable actions."
+    },
+    {
+      "id": "e-embproc-tpu",
+      "source": "embedded-processor",
+      "target": "tpu",
+      "type": "uses",
+      "explanation": "Modern robotics SoCs integrate low-power NPUs alongside CPU cores for on-device vision and neural inference."
+    },
+    {
+      "id": "e-fusion-nn",
+      "source": "sensor-fusion",
+      "target": "neural-network",
+      "type": "uses",
+      "explanation": "Contemporary perception stacks fuse classical geometry with learned depth, detection, and segmentation networks."
+    }
+  ]
+}
